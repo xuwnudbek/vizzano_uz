@@ -59,7 +59,20 @@ const API = {
     return this.get("collections");
   },
 
-  async sendContact({ name, company, email, message }) {
+  // Asosiy yo'l: o'z serverimizdagi /api/contact -> official@vizzano.uz ga email.
+  // Backendga (contact-us) ham avvalgidek yuboriladi, lekin uning xatosi formani buzmaydi.
+  async sendContact({ name, company, email, message, website, lang }) {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ name, company, email, message, website, lang }),
+    });
+    if (!res.ok) throw new Error(`POST /api/contact → ${res.status}`);
+    if (!website) this.sendContactBackend({ name, company, email, message }).catch(() => {});
+    return res.json().catch(() => ({}));
+  },
+
+  async sendContactBackend({ name, company, email, message }) {
     const res = await fetch(`${API_BASE}/contact-us`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },

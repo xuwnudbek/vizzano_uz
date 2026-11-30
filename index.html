@@ -332,6 +332,10 @@
               data-i18n-ph="f.msg.ph"
             ></textarea>
           </div>
+          <!-- honeypot: odamlar ko'rmaydi, botlar to'ldiradi -->
+          <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
 
           <p class="form-err" id="formErr" role="alert" hidden></p>
 

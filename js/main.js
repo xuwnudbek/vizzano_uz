@@ -288,6 +288,8 @@ form.addEventListener("submit", async (e) => {
     company: data.company.trim(),
     email: data.email.trim(),
     message: data.message.trim(),
+    website: (data.website || "").trim(), // honeypot
+    lang: I18N.lang,
   };
 
   if (!payload.name || !payload.company || !payload.email || !payload.message)
