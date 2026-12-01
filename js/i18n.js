@@ -7,9 +7,9 @@ const T = {
     "nav.findus": "Find Us",
 
     "hero.tag": "Uzbekistan · Premium Garment Manufacturing",
-    "hero.h1": "Where <em>Craftsmanship</em><br>Meets Partnership",
+    "hero.h1": "Vizzano <em>garment factory</em><br>in Namangan",
     "hero.sub":
-      "Premium suits and winter clothing from Uzbekistan. Built for the world. Backed by 15 years of experience.",
+      "Vizzano manufactures suits, jackets, parkas and winter coats at three factories in Namangan, Uzbekistan. Contact our team about private label garment manufacturing.",
     "hero.cta": "Explore Partnership",
     "hero.mute": "Sound Off",
     "hero.unmute": "Sound On",
@@ -106,9 +106,9 @@ const T = {
     "nav.findus": "Найти нас",
 
     "hero.tag": "Узбекистан · Премиальное производство одежды",
-    "hero.h1": "Там, где <em>мастерство</em><br>встречает партнёрство",
+    "hero.h1": "Vizzano — <em>швейная фабрика</em><br>в Намангане",
     "hero.sub":
-      "Премиальные костюмы и зимняя одежда из Узбекистана. Создано для мира. 15 лет опыта.",
+      "Vizzano производит костюмы, куртки, парки и зимние пальто на трёх фабриках в Намангане, Узбекистан. Обсудите пошив одежды под вашей маркой.",
     "hero.cta": "Стать партнёром",
     "hero.mute": "Звук выкл",
     "hero.unmute": "Звук вкл",
@@ -205,9 +205,9 @@ const T = {
     "nav.findus": "Manzil",
 
     "hero.tag": "O'zbekiston · Premium tikuv ishlab chiqarishi",
-    "hero.h1": "<em>Mahorat</em> va hamkorlik<br>uchrashgan joy",
+    "hero.h1": "Vizzano — Namangandagi<br><em>tikuv fabrikasi</em>",
     "hero.sub":
-      "O'zbekistondan premium kostyum va qishki kiyimlar. Jahon bozori uchun yaratilgan. 15 yillik tajriba asosida.",
+      "Vizzano Namangandagi uchta fabrikada kostyum, kurtka, parka va qishki palto ishlab chiqaradi. Brendingiz uchun buyurtma asosida kiyim tikish bo‘yicha bog‘laning.",
     "hero.cta": "Hamkorlikni boshlash",
     "hero.mute": "Ovoz o'chiq",
     "hero.unmute": "Ovoz yoniq",
@@ -307,9 +307,6 @@ const I18N = {
   set(lang) {
     if (!T[lang]) lang = "en";
     this.lang = lang;
-    try {
-      localStorage.setItem("vz-lang", lang);
-    } catch {}
     document.documentElement.lang = lang;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -322,18 +319,11 @@ const I18N = {
       el.placeholder = this.t(el.dataset.i18nPh);
     });
 
-    document.querySelectorAll("#lang button").forEach((b) => {
+    document.querySelectorAll("#lang a").forEach((b) => {
       b.classList.toggle("on", b.dataset.lang === lang);
     });
 
     document.dispatchEvent(new CustomEvent("langchange"));
   },
 
-  stored() {
-    try {
-      return localStorage.getItem("vz-lang") || "en";
-    } catch {
-      return "en";
-    }
-  },
 };

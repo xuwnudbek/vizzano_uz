@@ -249,7 +249,7 @@ ul {
   align-items: center;
   gap: 2px;
 }
-.lang button {
+.lang a {
   padding: 5px 8px;
   font-size: 11px;
   font-weight: 500;
@@ -257,16 +257,16 @@ ul {
   color: rgba(250, 248, 245, 0.5);
   transition: color 0.3s var(--ease);
 }
-.hdr.solid .lang button {
+.hdr.solid .lang a {
   color: rgba(16, 16, 18, 0.4);
 }
-.lang button:hover {
+.lang a:hover {
   color: var(--gold);
 }
-.lang button.on {
+.lang a.on {
   color: var(--gold);
 }
-.lang button.on::after {
+.lang a.on::after {
   content: "";
   display: block;
   height: 1px;

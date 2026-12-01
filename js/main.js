@@ -53,11 +53,7 @@ const watchReveal = (root = document) =>
 watchReveal();
 
 /* ─────────── LANGUAGE ─────────── */
-document.getElementById("lang").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-lang]");
-  if (btn) I18N.set(btn.dataset.lang);
-});
-I18N.set(I18N.stored());
+I18N.set(document.documentElement.lang);
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ─────────── HERO VIDEO ─────────── */
