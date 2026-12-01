@@ -15,6 +15,18 @@ python -m http.server 8000
 # keyin: http://localhost:8000
 ```
 
+## Deploy
+
+`main` branchga push qilinsa, GitHub Actions (`.github/workflows/deploy.yml`) fayllarni
+serverdagi `/var/www/vizzano-uz` ga avtomatik yuklaydi va `https://vizzano.uz` ni tekshiradi.
+Qo'lda ishga tushirish: GitHub → Actions → "Deploy vizzano.uz" → Run workflow.
+
+- Serverdagi papka repo nusxasi: repoda yo'q fayllar o'chiriladi. Serverda qo'lda tahrirlamang.
+- `README.md` va nuqta bilan boshlanadigan fayllar yuklanmaydi.
+- css/js havolalariga deploy paytida `?v=<commit>` qo'shiladi (brauzer keshi uchun).
+- Orqaga qaytarish: `git revert <commit>` → push.
+- Secrets: `DEPLOY_HOST`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`.
+
 ## Tuzilishi
 
 ```

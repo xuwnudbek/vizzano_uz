@@ -1,0 +1,71 @@
+name: Deploy vizzano.uz
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Ketma-ket deploylar bir-birini kesmasin
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        # Qo'lda boshqa branchdan ishga tushirilsa ham faqat main chiqadi
+        with:
+          ref: main
+
+      - name: Check files
+        run: |
+          set -euo pipefail
+          for f in index.html css/style.css js/i18n.js js/api.js js/main.js; do
+            test -s "$f" || { echo "Fayl yo'q yoki bo'sh: $f" >&2; exit 1; }
+          done
+          for f in js/*.js; do node --check "$f"; done
+
+      # css/js brauzerda 7 kun keshlanadi: har bir versiyaga alohida ?v= qo'yamiz
+      - name: Cache busting
+        run: |
+          set -euo pipefail
+          V="$(git rev-parse --short HEAD)"
+          sed -i -E "s#(href|src)=\"((css|js)/[^\"?]+\.(css|js))\"#\1=\"\2?v=$V\"#g" index.html
+          grep -E '(css|js)/[^"]+\?v=' index.html
+
+      - name: Prepare SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # Serverdagi kalit faqat /var/www/vizzano-uz ga yozishga ruxsat beradi (rrsync),
+      # shuning uchun manzil shu papkaga nisbatan: "./"
+      - name: Upload
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -rlz --checksum --delete-after --delay-updates --chmod=D755,F644 \
+            --exclude='/.*' --exclude='/README.md' --itemize-changes \
+            -e "ssh -i $HOME/.ssh/id_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            ./ "deploy@$HOST:./"
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          for f in index.html css/style.css js/main.js; do
+            EXPECTED="$(sha256sum "$f" | cut -d' ' -f1)"
+            GOT="$(curl -fsS --retry 3 --max-time 20 "https://vizzano.uz/$f?check=$GITHUB_RUN_ID" | sha256sum | cut -d' ' -f1)"
+            [ "$GOT" = "$EXPECTED" ] || { echo "Saytdagi fayl farq qiladi: $f" >&2; exit 1; }
+            echo "OK: $f"
+          done
