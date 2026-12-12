@@ -37,7 +37,9 @@
         <nav class="nav" id="nav">
           <a href="#about" data-i18n="nav.about">About</a>
           <a href="#why" data-i18n="nav.why">Why Us</a>
+          <a href="#process" data-i18n="nav.proc">Process</a>
           <a href="#collections" data-i18n="nav.coll">Collections</a>
+          <a href="#label" data-i18n="nav.label">Private Label</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
           <a href="#findus" data-i18n="nav.findus">Find Us</a>
         </nav>
@@ -66,7 +68,9 @@
       <nav>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#why" data-i18n="nav.why">Why Us</a>
+        <a href="#process" data-i18n="nav.proc">Process</a>
         <a href="#collections" data-i18n="nav.coll">Collections</a>
+        <a href="#label" data-i18n="nav.label">Private Label</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
         <a href="#findus" data-i18n="nav.findus">Find Us</a>
       </nav>
@@ -211,6 +215,35 @@
       </div>
     </section>
 
+    <!-- ═══════════ PROCESS ═══════════ -->
+    <section class="proc" id="process">
+      <div class="proc-stage">
+        <div class="wrap proc-in">
+          <div class="proc-copy">
+            <p class="eyebrow light" data-i18n="proc.lbl">How an order moves</p>
+            <h2 data-i18n-html="proc.h2">From pattern<br><em>to parcel</em></h2>
+            <div class="proc-now" aria-live="polite">
+              <span class="proc-num" id="procNum">01</span>
+              <h3 id="procName" data-i18n="pr1.h">Fabric &amp; trims</h3>
+              <p id="procText" data-i18n="pr1.p">Fabric, lining and trims are selected to your specification.</p>
+            </div>
+          </div>
+          <div class="proc-visual">
+            <svg class="jacket proc-svg" viewBox="0 0 400 480" role="img" aria-label="Jacket assembling from pattern pieces"><g class="pc" data-pc="ls"><path class="jd" d="M118 92 L70 120 L40 380 L88 388 L128 196 Z"/><path class="st" d="M112 104 L66 130 L38 384"/></g><g class="pc" data-pc="rs"><path class="jd" d="M282 92 L330 120 L360 380 L312 388 L272 196 Z"/><path class="st" d="M288 104 L334 130 L362 384"/></g><g class="pc" data-pc="rb"><path class="jb" d="M200 72 L244 80 L282 94 L272 200 L280 432 L194 444 L194 300 Z"/></g><g class="pc" data-pc="lb"><path class="jb" d="M200 72 L156 80 L118 94 L128 200 L120 432 L206 444 L206 300 Z"/><path class="st" d="M126 210 L118 436"/></g><g class="pc" data-pc="sh"><path class="jc" d="M176 80 L200 72 L224 80 L200 260 Z"/><path class="jg" d="M196 92 L204 92 L208 200 L200 214 L192 200 Z"/></g><g class="pc" data-pc="ll"><path class="jd" d="M200 72 L162 82 L150 122 L176 150 L200 300 Z"/></g><g class="pc" data-pc="rl"><path class="jd" d="M200 72 L238 82 L250 122 L224 150 L200 300 Z"/></g><g class="pd"><rect class="jd2" x="140" y="322" width="44" height="5"/><rect class="jd2" x="218" y="322" width="44" height="5"/><circle class="jk" cx="200" cy="322" r="5"/><circle class="jk" cx="200" cy="360" r="5"/></g></svg>
+            <div class="proc-bar" aria-hidden="true"><i id="procBar"></i></div>
+          </div>
+          <ol class="proc-list" id="procList">
+            <li><span>01</span><b data-i18n="pr1.h">Fabric &amp; trims</b></li>
+            <li><span>02</span><b data-i18n="pr2.h">Pattern &amp; cutting</b></li>
+            <li><span>03</span><b data-i18n="pr3.h">Sewing</b></li>
+            <li><span>04</span><b data-i18n="pr4.h">Quality control</b></li>
+            <li><span>05</span><b data-i18n="pr5.h">Labelling &amp; packing</b></li>
+            <li><span>06</span><b data-i18n="pr6.h">Logistics &amp; customs</b></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══════════ COLLECTIONS ═══════════ -->
     <section class="sec coll" id="collections">
       <div class="wrap">
@@ -225,6 +258,72 @@
         <div class="chips reveal" id="chips" role="tablist"></div>
 
         <div class="coll-grid" id="collGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PRIVATE LABEL ═══════════ -->
+    <section class="sec lab" id="label">
+      <div class="wrap lab-grid">
+        <div class="lab-visual reveal" id="labVisual">
+          <svg class="jacket lab-svg" viewBox="0 0 400 480" role="img" aria-label="Jacket preview in the selected colour"><path class="jd" d="M118 92 L70 120 L40 380 L88 388 L128 196 Z"/>
+<path class="jd" d="M282 92 L330 120 L360 380 L312 388 L272 196 Z"/>
+<path class="jb" d="M200 72 L244 80 L282 94 L272 200 L280 432 L194 444 L194 300 Z"/>
+<path class="jb" d="M200 72 L156 80 L118 94 L128 200 L120 432 L206 444 L206 300 Z"/>
+<path class="jc" d="M176 80 L200 72 L224 80 L200 260 Z"/>
+<path class="jg" d="M196 92 L204 92 L208 200 L200 214 L192 200 Z"/>
+<path class="jd" d="M200 72 L162 82 L150 122 L176 150 L200 300 Z"/>
+<path class="jd" d="M200 72 L238 82 L250 122 L224 150 L200 300 Z"/>
+<circle class="jk" cx="200" cy="322" r="5"/><circle class="jk" cx="200" cy="360" r="5"/></svg>
+          <div class="lab-tag" id="labTag">YOUR BRAND</div>
+          <p class="lab-cap" data-i18n="lab.preview">Woven label preview</p>
+        </div>
+
+        <div class="lab-copy reveal">
+          <p class="eyebrow" data-i18n="lab.lbl">Build your order</p>
+          <h2 data-i18n-html="lab.h2">Your brand.<br><em>Our factories.</em></h2>
+          <p class="intro" data-i18n="lab.intro">Pick a cooperation model, colour and label — we will turn it into a quotation request.</p>
+
+          <div class="lab-row">
+            <span class="lab-k" data-i18n="lab.model">Cooperation model</span>
+            <div class="opts" id="labModels">
+              <button type="button" class="opt on" data-model="1" aria-pressed="true" data-i18n="lab.m1">Private label</button>
+              <button type="button" class="opt" data-model="2" aria-pressed="false" data-i18n="lab.m2">White label</button>
+              <button type="button" class="opt" data-model="3" aria-pressed="false" data-i18n="lab.m3">Co-production</button>
+            </div>
+          </div>
+
+          <div class="lab-row">
+            <span class="lab-k"><span data-i18n="lab.color">Colour</span>: <b id="labColorName">Camel</b></span>
+            <div class="sws" id="labColors">
+              <button type="button" class="sw on" data-color="0" data-base="#b08a5b" data-dark="#8f6f47" aria-pressed="true" aria-label="Camel" title="Camel" style="--sw:#b08a5b"></button>
+              <button type="button" class="sw" data-color="1" data-base="#2a3a5e" data-dark="#1d2944" aria-pressed="false" aria-label="Navy" title="Navy" style="--sw:#2a3a5e"></button>
+              <button type="button" class="sw" data-color="2" data-base="#4a4d53" data-dark="#34363b" aria-pressed="false" aria-label="Charcoal" title="Charcoal" style="--sw:#4a4d53"></button>
+              <button type="button" class="sw" data-color="3" data-base="#5e6642" data-dark="#474e31" aria-pressed="false" aria-label="Olive" title="Olive" style="--sw:#5e6642"></button>
+            </div>
+          </div>
+
+          <div class="lab-fields">
+            <div class="field">
+              <label for="lab-text" data-i18n="lab.text">Label text</label>
+              <input id="lab-text" type="text" maxlength="18" value="YOUR BRAND" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="lab-qty" data-i18n="lab.qty">Quantity (units)</label>
+              <input id="lab-qty" type="number" min="0" max="10000000" step="100" value="1000" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div class="lab-sum">
+            <p id="labSummary"></p>
+            <p class="lab-save"><span data-i18n="lab.save">Minimum saving at $3 per unit</span> <strong id="labSave">$3,000</strong></p>
+            <p class="lab-note" data-i18n="lab.note">Indicative figure based on our cost-reduction guarantee; final terms are confirmed in your quotation.</p>
+          </div>
+
+          <a href="#contact" class="btn btn-solid lab-cta" id="labCta">
+            <span data-i18n="lab.cta">Send this request</span>
+            <i>&rarr;</i>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -338,7 +437,9 @@
         <nav class="ft-nav">
           <a href="#about" data-i18n="nav.about">About</a>
           <a href="#why" data-i18n="nav.why">Why Us</a>
+          <a href="#process" data-i18n="nav.proc">Process</a>
           <a href="#collections" data-i18n="nav.coll">Collections</a>
+          <a href="#label" data-i18n="nav.label">Private Label</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
         </nav>
         <p class="ft-copy">
@@ -374,5 +475,6 @@
     <script src="js/i18n.js"></script>
     <script src="js/api.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/studio.js"></script>
   </body>
 </html>

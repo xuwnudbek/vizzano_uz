@@ -206,10 +206,11 @@ ul {
 
 .nav {
   display: flex;
-  gap: clamp(20px, 2.6vw, 40px);
+  gap: clamp(16px, 2.2vw, 36px);
 }
 .nav a {
   position: relative;
+  white-space: nowrap;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.14em;
@@ -1061,6 +1062,355 @@ blockquote {
   margin-bottom: 30px;
   font-size: 15px;
   color: var(--muted);
+}
+
+/* ═══════════ PROCESS (scroll-driven) ═══════════ */
+.jacket {
+  --fab: #b08a5b;
+  --fab-d: #8f6f47;
+  --stk: rgba(250, 248, 245, 0.22);
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.jacket .jb {
+  fill: var(--fab);
+  stroke: var(--stk);
+  stroke-width: 1.5;
+}
+.jacket .jd {
+  fill: var(--fab-d);
+  stroke: var(--stk);
+  stroke-width: 1.5;
+}
+.jacket .jd2 {
+  fill: var(--fab-d);
+}
+.jacket .jc {
+  fill: #f2eee7;
+}
+.jacket .jg {
+  fill: var(--gold-soft);
+}
+.jacket .jk {
+  fill: #1a1c20;
+}
+.jacket .st {
+  fill: none;
+  stroke: #f2eee7;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  opacity: 0;
+}
+.jacket .pc {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.proc {
+  position: relative;
+  height: 520vh;
+  background: var(--ink-2);
+  color: var(--paper);
+}
+.proc-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.proc-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.6fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  padding-top: 72px;
+}
+.proc-copy h2 {
+  font-size: clamp(34px, 4.4vw, 60px);
+}
+.proc-now {
+  margin-top: clamp(24px, 4vh, 48px);
+  min-height: 190px;
+}
+.proc-num {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(64px, 9vw, 120px);
+  line-height: 1;
+  color: var(--gold);
+}
+.proc-now h3 {
+  margin: 10px 0 12px;
+  font-size: clamp(26px, 2.8vw, 38px);
+}
+.proc-now p {
+  max-width: 40ch;
+  font-size: 15.5px;
+  color: var(--muted-d);
+}
+.proc-visual {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+}
+.proc-svg {
+  max-width: 420px;
+  max-height: 58vh;
+}
+.proc-bar {
+  width: 100%;
+  max-width: 420px;
+  height: 2px;
+  background: var(--line-d);
+}
+.proc-bar i {
+  display: block;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+}
+.proc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.proc-list li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-d);
+  color: rgba(250, 248, 245, 0.38);
+  transition: color 0.4s var(--ease);
+}
+.proc-list li span {
+  width: 24px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.proc-list li b {
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.proc-list li.on {
+  color: var(--paper);
+}
+.proc-list li.on span {
+  color: var(--gold);
+}
+
+/* ═══════════ PRIVATE LABEL CONFIGURATOR ═══════════ */
+.lab {
+  background: var(--paper);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 7vw, 110px);
+  align-items: center;
+}
+.lab-visual {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--paper-2);
+}
+.lab-visual .jacket {
+  --stk: rgba(16, 16, 18, 0.22);
+  max-width: 360px;
+}
+.lab-visual .jb,
+.lab-visual .jd {
+  transition: fill 0.5s var(--ease);
+}
+.lab-tag {
+  min-width: 200px;
+  max-width: 100%;
+  padding: 14px 28px;
+  border: 1px dashed var(--gold);
+  background: #f2eee7;
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 0.24em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.lab-cap {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lab-copy .intro {
+  max-width: 52ch;
+  margin: 22px 0 8px;
+  color: var(--muted);
+}
+.lab-row {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+.lab-k {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lab-k b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.opts,
+.sws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.opt {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.opt.on {
+  background: var(--gold);
+  color: #fff;
+}
+.sw {
+  width: 44px;
+  height: 44px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 4px var(--paper);
+  transition: border-color 0.3s var(--ease);
+}
+.sw.on {
+  border-color: var(--gold);
+}
+.opt:focus-visible,
+.sw:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.lab-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+.lab .field label {
+  color: var(--muted);
+}
+.lab .field input {
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+.lab-sum {
+  margin-top: 32px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.lab-sum p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.lab-save strong {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--gold);
+}
+.lab-note {
+  font-size: 12px !important;
+}
+.lab-cta {
+  margin-top: 28px;
+}
+.lab-cta:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 1200px) {
+  .nav {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+}
+@media (max-width: 900px) {
+  .proc-in {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 84px;
+    align-content: center;
+  }
+  .proc-list {
+    display: none;
+  }
+  .proc-now {
+    min-height: 0;
+    margin-top: 12px;
+  }
+  .proc-num {
+    font-size: 48px;
+  }
+  .proc-now h3 {
+    margin: 4px 0 6px;
+    font-size: 24px;
+  }
+  .proc-now p {
+    font-size: 14px;
+  }
+  .proc-copy h2 {
+    font-size: 28px;
+  }
+  .proc-svg {
+    max-height: 30vh;
+  }
+  .proc-visual {
+    gap: 14px;
+  }
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .lab-fields {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proc {
+    height: auto;
+  }
+  .proc-stage {
+    position: static;
+    height: auto;
+    padding-block: 96px;
+  }
+  .proc-list {
+    display: block;
+  }
 }
 
 /* ═══════════ RESPONSIVE ═══════════ */
