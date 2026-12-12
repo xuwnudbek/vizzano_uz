@@ -30,11 +30,12 @@ Qo'lda ishga tushirish: GitHub → Actions → "Deploy vizzano.uz" → Run workf
 ## Tuzilishi
 
 ```
-index.html        Bir sahifali sayt (Hero → About → Why Us → Collections → Contact → Find Us)
+index.html        Bir sahifali sayt (Hero → About → Why Us → Process → Collections → Private Label → Contact → Find Us)
 css/style.css     Dizayn tokenlari (CSS o'zgaruvchilari), tipografiya, responsive layout
 js/i18n.js        EN / RU / UZ tarjimalari va til almashtirish runtime'i
 js/api.js         Backend API wrapper
 js/main.js        Navigatsiya, scroll-reveal, hero video, kolleksiya gridi, lightbox, forma
+js/studio.js      Process (scroll bilan kostyum yig'iladi) va Private label konfiguratori
 assets/img/       Logotip va mahsulot fotosuratlari
 ```
 
