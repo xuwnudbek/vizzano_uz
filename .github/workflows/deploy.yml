@@ -26,7 +26,7 @@ jobs:
       - name: Check files
         run: |
           set -euo pipefail
-          for f in index.html css/style.css js/i18n.js js/api.js js/main.js; do
+          for f in index.html ru.html uz.html robots.txt sitemap.xml css/style.css js/i18n.js js/api.js js/main.js; do
             test -s "$f" || { echo "Fayl yo'q yoki bo'sh: $f" >&2; exit 1; }
           done
           for f in js/*.js; do node --check "$f"; done
@@ -36,8 +36,8 @@ jobs:
         run: |
           set -euo pipefail
           V="$(git rev-parse --short HEAD)"
-          sed -i -E "s#(href|src)=\"((css|js)/[^\"?]+\.(css|js))\"#\1=\"\2?v=$V\"#g" index.html
-          grep -E '(css|js)/[^"]+\?v=' index.html
+          sed -i -E "s#(href|src)=\"((css|js)/[^\"?]+\.(css|js))\"#\1=\"\2?v=$V\"#g" index.html ru.html uz.html
+          for f in index.html ru.html uz.html; do grep -E '(css|js)/[^"]+\?v=' "$f"; done
 
       - name: Prepare SSH
         env:
@@ -63,7 +63,7 @@ jobs:
       - name: Smoke test
         run: |
           set -euo pipefail
-          for f in index.html css/style.css js/main.js; do
+          for f in index.html ru.html uz.html robots.txt sitemap.xml css/style.css js/main.js; do
             EXPECTED="$(sha256sum "$f" | cut -d' ' -f1)"
             GOT="$(curl -fsS --retry 3 --max-time 20 "https://vizzano.uz/$f?check=$GITHUB_RUN_ID" | sha256sum | cut -d' ' -f1)"
             [ "$GOT" = "$EXPECTED" ] || { echo "Saytdagi fayl farq qiladi: $f" >&2; exit 1; }

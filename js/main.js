@@ -60,19 +60,27 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const vid = document.getElementById("heroVid");
 const soundBtn = document.getElementById("sound");
 
-API.background()
-  .then((bg) => {
-    if (!bg || !bg.file || !bg.status) return;
-    vid.addEventListener("canplay", () => {
-      vid.classList.add("ready");
-      soundBtn.hidden = false;
-    });
-    vid.preload = "auto";
-    vid.src = bg.file;
-    const play = vid.play();
-    if (play) play.catch(() => {});
-  })
-  .catch(() => {});
+// Video og'ir: sahifa to'liq ochilgandan keyin yuklanadi, trafik tejash rejimida yuklanmaydi.
+function loadHeroVideo() {
+  const net = navigator.connection;
+  if (net && (net.saveData || /2g|3g/.test(net.effectiveType || ""))) return;
+
+  API.background()
+    .then((bg) => {
+      if (!bg || !bg.file || !bg.status) return;
+      vid.addEventListener("canplay", () => {
+        vid.classList.add("ready");
+        soundBtn.hidden = false;
+      });
+      vid.preload = "auto";
+      vid.src = bg.file;
+      const play = vid.play();
+      if (play) play.catch(() => {});
+    })
+    .catch(() => {});
+}
+if (document.readyState === "complete") loadHeroVideo();
+else window.addEventListener("load", loadHeroVideo, { once: true });
 
 soundBtn.addEventListener("click", () => {
   vid.muted = !vid.muted;
@@ -86,47 +94,31 @@ soundBtn.addEventListener("click", () => {
 const grid = document.getElementById("collGrid");
 const chips = document.getElementById("chips");
 
-// Fallback line-ups shown alongside (or instead of) API collections.
-const SHOWCASE = [
-  { titleKey: "s3.h", subKey: "s3.s" },
-  { titleKey: "s2.h", subKey: "s2.s" },
-  { titleKey: "s1.h", subKey: "s1.s" },
-  { titleKey: "s5.h", subKey: "s5.s" },
-  { titleKey: "s4.h", subKey: "s4.s" },
-];
-
 // Filtr chiplarida ko'rsatilmaydigan kategoriyalar (nomi bo'yicha, registr
 // muhim emas). Mahsulotlar gridda qoladi — faqat chip yashiriladi.
 const HIDDEN_CATEGORIES = ["qishki"];
 
 let categories = [];
-let items = [];
+let items = buildItems([]);
 let activeCat = "all";
 
+// API yozuvlari dastlabki rasmlarga biriktiriladi, qolganlari o'z tavsifi bilan chiqadi.
 function buildItems(apiCollections) {
-  const live = apiCollections
-    .filter((c) => c.status !== false)
-    .map((c, i) => ({
-      image: STATIC_IMAGES[i % STATIC_IMAGES.length],
-      title: c.model_name || "",
-      brand: c.contragent_name || "",
-      catId: c.category_id ?? null,
-    }));
-
-  // Qolgan rasmlarni SHOWCASE sarlavhalari bilan to'ldiramiz. SHOWCASE
-  // rasmlardan kalta bo'lgani uchun uni aylanma tarzda qayta ishlatamiz.
-  const fillCount = Math.max(0, STATIC_IMAGES.length - live.length);
-  const filler = Array.from({ length: fillCount }, (_, i) => {
-    const s = SHOWCASE[i % SHOWCASE.length];
+  const live = apiCollections.filter((c) => c.status !== false);
+  const n = Math.max(PRODUCTS.length, live.length);
+  return Array.from({ length: n }, (_, i) => {
+    const c = live[i];
     return {
-      image: STATIC_IMAGES[(live.length + i) % STATIC_IMAGES.length],
-      titleKey: s.titleKey,
-      subKey: s.subKey,
-      catId: null,
+      ...PRODUCTS[i % PRODUCTS.length],
+      title: (c && c.model_name) || "",
+      brand: (c && c.contragent_name) || "",
+      catId: (c && c.category_id) ?? null,
     };
   });
+}
 
-  return [...live, ...filler];
+function altText(it) {
+  return I18N.t(it.key) + (it.view ? ` — ${I18N.t(it.view)}` : "");
 }
 
 function catName(id) {
@@ -160,15 +152,15 @@ function renderGrid() {
   const list = visibleItems();
   grid.innerHTML = list
     .map((it, i) => {
-      const title = it.title || I18N.t(it.titleKey);
+      const title = it.title || I18N.t(it.key);
       const sub = it.brand
         ? `${I18N.t("coll.byline")} ${esc(it.brand)}`
-        : I18N.t(it.subKey || "");
+        : esc(I18N.t(it.line));
       const tag = it.catId ? catName(it.catId) : "";
       return `
         <article class="ccard reveal" data-i="${i}">
           <div class="ccard-img">
-            <img src="${it.image}" alt="${esc(title)}" loading="lazy" />
+            <img src="${it.image}" alt="${esc(altText(it))}" width="900" height="1200" loading="lazy" />
             ${tag ? `<span class="ccard-tag">${esc(tag)}</span>` : ""}
           </div>
           <div class="ccard-body">
@@ -195,8 +187,7 @@ grid.addEventListener("click", (e) => {
 });
 
 function loadCollections() {
-  grid.innerHTML = `<p class="grid-note">${I18N.t("coll.loading")}</p>`;
-
+  // Kartalar HTML'da tayyor turadi (qidiruv tizimlari uchun); API javob bersagina yangilanadi.
   Promise.all([
     API.categories().catch(() => []),
     API.collections().catch(() => null),
@@ -204,15 +195,15 @@ function loadCollections() {
     categories = (Array.isArray(cats) ? cats : []).filter(
       (c) => !HIDDEN_CATEGORIES.includes(String(c.name ?? "").trim().toLowerCase()),
     );
-    items = buildItems(Array.isArray(cols) ? cols : []);
     renderChips();
+    if (!Array.isArray(cols) || !cols.length) return;
+    items = buildItems(cols);
     renderGrid();
   });
 }
 loadCollections();
 
 document.addEventListener("langchange", () => {
-  if (!items.length) return;
   renderChips();
   renderGrid();
 });
@@ -242,9 +233,8 @@ function paintLightbox() {
   const it = list[lbIndex];
   if (!it) return;
   lbImg.src = it.image;
-  const title = it.title || I18N.t(it.titleKey);
-  lbImg.alt = title;
-  lbCap.textContent = title;
+  lbImg.alt = altText(it);
+  lbCap.textContent = it.title || I18N.t(it.key);
 }
 function stepLightbox(d) {
   const n = visibleItems().length;

@@ -30,7 +30,8 @@ Qo'lda ishga tushirish: GitHub → Actions → "Deploy vizzano.uz" → Run workf
 ## Tuzilishi
 
 ```
-index.html        Bir sahifali sayt (Hero → About → Why Us → Collections → Contact → Find Us)
+index.html        Inglizcha sahifa (Hero → About → Why Us → Collections → FAQ → Contact → Find Us)
+ru.html, uz.html  Ruscha va o'zbekcha sahifalar (tuzilishi bir xil)
 css/style.css     Dizayn tokenlari (CSS o'zgaruvchilari), tipografiya, responsive layout
 js/i18n.js        EN / RU / UZ tarjimalari va til almashtirish runtime'i
 js/api.js         Backend API wrapper
@@ -50,14 +51,21 @@ API manzili: `https://vizzano-apparel.uz/api` (`js/api.js` ichida `API_BASE`)
 | `/contact-us` | POST | Aloqa formasi (`full_name`, `company_name`, `email`, `message`) |
 
 Mahsulot fotosuratlari API'dan emas — `assets/img/` ichidan statik olinadi va
-kolleksiya yozuvlariga navbat bilan biriktiriladi (`js/api.js` → `STATIC_IMAGES`).
+kolleksiya yozuvlariga navbat bilan biriktiriladi (`js/api.js` → `PRODUCTS`).
 
-API javob bermasa, sayt bo'sh ko'rinmaydi: `js/main.js` ichidagi `SHOWCASE`
-fallback ro'yxati gridni to'ldiradi.
+API javob bermasa ham sayt bo'sh ko'rinmaydi: mahsulot kartalari HTML ichida tayyor turadi.
 
 ## Tillar
 
-EN, RU va UZ qo'llab-quvvatlanadi. Tanlangan til brauzerda `vz-lang` kaliti
-ostida saqlanadi. Matnlar HTML'da `data-i18n`, `data-i18n-html` va
-`data-i18n-ph` atributlari orqali biriktirilgan — yangi matn qo'shganda
-`js/i18n.js` ichidagi uchala tilga ham kalit qo'shish kerak.
+EN, RU va UZ uchun alohida sahifalar bor: `/`, `/ru.html`, `/uz.html`. Qidiruv tizimlari
+har birini alohida indekslaydi. Matnlar HTML'da `data-i18n`, `data-i18n-html` va `data-i18n-ph`
+atributlari orqali `js/i18n.js` ga bog'langan.
+
+Matn o'zgartirilsa, **ikki joyda** yangilang: `js/i18n.js` dagi uchala til va tegishli HTML fayl.
+
+## SEO
+
+- Yangi sahifa qo'shilsa: `canonical`, uchala tilga `hreflang` va `sitemap.xml` ga yozuv kerak.
+- Yangi mahsulot rasmi: `js/api.js` → `PRODUCTS`, `js/i18n.js` da `p.*` nomi (3 tilda) va
+  uchala HTML'dagi `#collGrid` ichiga karta. Rasm `alt` matni rasmdagi kiyimni aniq tasvirlasin.
+- `assets/img/og-image.jpg` (1200×630) — Telegram, Facebook va boshqalardagi havola rasmi.

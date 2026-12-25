@@ -50,6 +50,9 @@ iframe {
   display: block;
   max-width: 100%;
 }
+img {
+  height: auto;
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -734,13 +737,6 @@ blockquote {
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(20px, 2.6vw, 36px);
 }
-.grid-note {
-  grid-column: 1 / -1;
-  padding: 60px 0;
-  text-align: center;
-  font-size: 14px;
-  color: var(--muted);
-}
 .ccard {
   cursor: pointer;
 }
@@ -804,6 +800,29 @@ blockquote {
   margin-top: 6px;
   font-size: 13px;
   letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ═══════════ FAQ ═══════════ */
+.faq {
+  background: var(--paper);
+}
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 clamp(40px, 6vw, 96px);
+}
+.faq-item {
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+.faq-item h3 {
+  margin-bottom: 12px;
+  font-size: clamp(21px, 2vw, 27px);
+}
+.faq-item p {
+  max-width: 60ch;
+  font-size: 15.5px;
   color: var(--muted);
 }
 
@@ -1079,6 +1098,7 @@ blockquote {
     display: flex;
   }
   .about-grid,
+  .faq-list,
   .contact-grid {
     grid-template-columns: 1fr;
   }
